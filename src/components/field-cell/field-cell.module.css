@@ -1,0 +1,28 @@
+.field-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    border-bottom: 4px solid #d5d5d5;
+    border-right: 4px solid #d5d5d5;
+    background: transparent;
+    font-size: 48px;
+    font-style: italic;
+    cursor: pointer;
+}
+
+.field-cell:nth-child(3n) {
+    border-right: 0;
+}
+
+.field-cell:nth-child(7),
+.field-cell:nth-child(8),
+.field-cell:nth-child(9) {
+    border-bottom: 0;
+}
+
+.field-cell:disabled {
+    color: #ececec;
+    pointer-events: none;
+}

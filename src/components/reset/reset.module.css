@@ -1,0 +1,18 @@
+.btn-reset {
+    padding: 25px 45px;
+    border-radius: 50px;
+    font-size: 24px;
+    font-weight: 700;
+    font-style: italic;
+    transition: 0.3s ease-in;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid #ececec;
+    color: #ececec
+}
+
+.btn-reset:hover {
+    background: #ececec;
+    border-color: transparent;
+    color: #3b3b3b;
+}
