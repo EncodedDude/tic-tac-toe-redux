@@ -5,9 +5,7 @@ import styles from "./app.module.css";
 
 function App() {
     const [storeState, setStoreState] = useState(appStore.getState());
-    const { currentPlayer, field } = storeState;
-    console.log(storeState);
-    
+    const { field } = storeState;
 
     const updateReactState = () => {
         setStoreState(appStore.getState());
@@ -23,7 +21,7 @@ function App() {
 
     return (
         <div className={styles['game-container']}>
-            <GameInformation player={currentPlayer} />
+            <GameInformation state={storeState} />
             <GameField field={field} />
             <ButtonReset />
         </div>

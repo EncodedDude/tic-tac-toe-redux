@@ -12,6 +12,11 @@
     cursor: pointer;
 }
 
+.field-cell[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .field-cell:nth-child(3n) {
     border-right: 0;
 }

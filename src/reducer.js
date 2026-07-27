@@ -1,30 +1,37 @@
-const initialState = {
-    currentPlayer: 'X',
-    field: [
-        '', '', '',
-        '', '', '',
-        '', '', ''
-    ]
-}
+import { getWinner } from "./utils/get-winner";
 
-const WIN_PATTERNS = [
-    [0, 1, 2],
-    [3, 4, 5],
-    [6, 7, 8],
-    [0, 3, 6],
-    [1, 4, 7],
-    [2, 5, 8],
-    [0, 4, 8],
-    [2, 4, 6],
-];
+const initialState = {
+    currentPlayer: "X",
+    field: ["", "", "", "", "", "", "", "", ""],
+};
 
 export const rootReducer = (state = initialState, action) => {
     switch (action.type) {
-        case 'game/reset':
+        case "game/reset":
             return initialState;
-        case 'game/move':
-            return state;
+
+        case "game/move":
+            if (getWinner(state.field)) {
+                return state;
+            }
+
+            if (state.field[action.payload] !== "") {
+                return state;
+            }
+
+            if (state.field.every((cell) => cell !== "")) {
+                return state;
+            }
+
+            return {
+                ...state,
+                field: state.field.map((cell, index) =>
+                    index === action.payload ? state.currentPlayer : cell,
+                ),
+                currentPlayer: state.currentPlayer === "X" ? "O" : "X",
+            };
+
         default:
             return state;
     }
-}
+};
