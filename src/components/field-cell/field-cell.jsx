@@ -1,16 +1,9 @@
-import { gameMove } from "../../actions";
 import styles from "./field-cell.module.css";
 
-export const FieldCell = ({ cell, index, hasWinner }) => {
-
-    const clickCell = () => {
-        if (!hasWinner) {
-            gameMove(index);
-        }
-    }
+export const FieldCell = ({ cell, clickCell, isGameEnded }) => {
 
     return (
-        <div className={styles["field-cell"]} onClick={clickCell} disabled={hasWinner}>
+        <div className={styles["field-cell"]} onClick={clickCell} disabled={isGameEnded}>
             {cell}
         </div>
     );

@@ -1,20 +1,19 @@
-import { getWinner } from "../../utils/get-winner";
+import { appStore } from "../../store";
 import styles from "./information.module.css";
 
-export const GameInformation = ({ state }) => {
-    const { field, currentPlayer } = state;
+export const GameInformation = () => {
+    const { currentPlayer, isWin, isDraw } = appStore.getState();
 
-    const winPattern = getWinner(field);
-    const winner = winPattern ? field[winPattern[0]] : '';
-    const isDraw = !winner && field.every(cell => cell !== '');
+    const information = () => {
+        if (isWin) return `Игра окончена, победил ${currentPlayer}`;
+        if (isDraw) return "Игра окончена. Ничья";
+        return `Ходит ${currentPlayer}`;
+    };
 
     return (
         <section className={styles["information"]}>
             <h1 className={styles["information__title"]}>Крестики нолики</h1>
-            
-            {!isDraw && !winner && <div className={styles["information__player"]}>Ходит {currentPlayer}</div>}
-            {isDraw && <div className={styles["information__player"]}>Игра окончена. Ничья</div>}
-            {winner && <div className={styles["information__player"]}>Игра окончена. Победил {winner}</div>}
+            <div className={styles["information__player"]}>{information()}</div>
         </section>
     );
 };
